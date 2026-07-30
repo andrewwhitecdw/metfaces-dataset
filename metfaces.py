@@ -137,7 +137,7 @@ def main():
     )
     parser.add_argument('--json', help='MetFaces metadata json file path', required=True)
     parser.add_argument('--source-images', help='Location of MetFaces raw image data', required=True)
-    parser.add_argument('--output-dir', help='Where to save output files')
+    parser.add_argument('--output-dir', help='Where to save output files', required=True)
     parser.add_argument('--random-shift', help='Standard deviation of random crop rectangle jitter', type=float, default=0.0, metavar='SHIFT')
     parser.add_argument('--retry-crops', help='Retry random shift if crop rectangle falls outside image (up to 1000 times)', dest='retry_crops', default=False, action='store_true')
     parser.add_argument('--no-rotation', help='Keep the original orientation of images', dest='no_rotation', default=False, action='store_true')
