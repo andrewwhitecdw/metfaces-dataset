@@ -20,6 +20,11 @@ import PIL.Image
 import scipy.ndimage
 from tqdm import tqdm
 
+try:
+    _LANCZOS = PIL.Image.Resampling.LANCZOS
+except AttributeError:
+    _LANCZOS = PIL.Image.ANTIALIAS
+
 _examples = '''examples:
 
   # Run x, y, z
@@ -92,7 +97,7 @@ def extract_face(face, source_images, output_dir, rng, target_size=1024, supersa
     shrink = int(np.floor(qsize / target_size * 0.5))
     if shrink > 1:
         rsize = (int(np.rint(float(img.size[0]) / shrink)), int(np.rint(float(img.size[1]) / shrink)))
-        img = img.resize(rsize, PIL.Image.ANTIALIAS)
+        img = img.resize(rsize, _LANCZOS)
         quad /= shrink
         qsize /= shrink
 
@@ -123,7 +128,7 @@ def extract_face(face, source_images, output_dir, rng, target_size=1024, supersa
     super_size = target_size * supersampling
     img = img.transform((super_size, super_size), PIL.Image.QUAD, (quad + 0.5).flatten(), PIL.Image.BILINEAR)
     if target_size < super_size:
-        img = img.resize((target_size, target_size), PIL.Image.ANTIALIAS)
+        img = img.resize((target_size, target_size), _LANCZOS)
 
     # Save face image.
     img.save(os.path.join(output_dir, f"{face['obj_id']}-{face['face_idx']:02d}.png"))
