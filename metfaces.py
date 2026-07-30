@@ -22,8 +22,8 @@ from tqdm import tqdm
 
 _examples = '''examples:
 
-  # Run x, y, z
-  python %(prog)s --output=tmp
+  # Reproduce the aligned MetFaces dataset
+  python %(prog)s --json data/metfaces-dataset.json --source-images data --output-dir out
 '''
 
 def extract_face(face, source_images, output_dir, rng, target_size=1024, supersampling=4, enable_padding=True, random_shift=0.0, retry_crops=False, rotate_level=True):
