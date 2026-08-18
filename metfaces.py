@@ -23,7 +23,7 @@ from tqdm import tqdm
 _examples = '''examples:
 
   # Run x, y, z
-  python %(prog)s --output=tmp
+  python %(prog)s --output-dir tmp
 '''
 
 def extract_face(face, source_images, output_dir, rng, target_size=1024, supersampling=4, enable_padding=True, random_shift=0.0, retry_crops=False, rotate_level=True):
